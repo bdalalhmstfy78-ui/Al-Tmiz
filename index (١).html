@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Bashair Mohammed English App</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?fit=crop&w=720&h=720');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: #f0f0f0;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Canvas للسمك */
+#fishCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Header */
+header {
+    background-color: rgba(30, 64, 175, 0.85);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+header h1 {
+    font-size: 2.8em;
+    margin: 0 0 10px 0;
+}
+header h3 {
+    font-size: 1.4em;
+    margin: 0;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Container */
+.container {
+    padding: 20px;
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
+}
+
+/* Buttons */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+button {
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #2563eb;
+    color: white;
+    transition: transform 0.2s, background-color 0.3s;
+}
+button:hover { background-color: #1e3a8a; transform: scale(1.05); }
+.special-btn { background-color: #28a745; }
+.special-btn:hover { background-color: #1e7e34; }
+
+/* Output Box */
+#output {
+    text-align: left;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(238, 242, 255, 0.9);
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+.grammar-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
+}
+.example {
+    background: #eef2ff;
+    padding: 8px;
+    border-radius: 6px;
+    margin: 5px 0;
+}
+.back-btn { margin-top: 15px; background-color: #6b7280; color:white; padding:10px; border:none; border-radius:6px; cursor:pointer; }
+
+/* Social Buttons */
+.social-toggle {
+    margin-top: 25px;
+    background: linear-gradient(45deg, #ff9800, #ff5722);
+    font-weight: bold;
+}
+.social-box {
+    margin-top: 15px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+.social-btn {
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    display: block;
+}
+.whatsapp { background-color: #25D366; }
+</style>
+</head>
+<body>
+
+<canvas id="fishCanvas"></canvas>
+
+<header>
+  <h1>مرحباً بك في تطبيق Master Bashair Mohammed</h1>
+  <h3>لطلاب الشهادة السودانية</h3>
+</header>
+
+<div class="container">
+<h2>اختر موضوع أو درس:</h2>
+
+<div class="button-grid">
+    <button onclick="openSpine6()">Spine 6</button>
+    <button class="special-btn" onclick="openTreasureIsland()">Treasure Island 🌄⛵</button>
+    <button class="special-btn" onclick="openYouTube()">Treasure Island on YouTube 🌄📺</button>
+    <button onclick="showContent('grammar')">Grammar [2]</button>
+</div>
+
+<div id="output">اختر موضوعًا لعرض المحتوى...</div>
+
+<button class="social-toggle" onclick="toggleSocial()">📱 تواصل معنا</button>
+<div id="social-box" class="social-box">
+    <a href="https://wa.me/201152838992" target="_blank" class="social-btn whatsapp">واتساب</a>
+</div>
+
+</div>
+
+<script>
+// الروابط الخارجية
+function openSpine6() { 
+    window.open("https://share.google/6FLmhUkNOj8pOKJpU", "_blank"); 
+}
+
+function openTreasureIsland() { 
+    window.open("https://www.gutenberg.org/ebooks/120", "_blank"); 
+}
+
+function openYouTube() { 
+    window.open("https://youtube.com/channel/UCHDU7FWtLtSycQQcpAuZ8Qg?si=3sLWiiE5Sev5ID9j", "_blank"); 
+}
+
+// تفعيل زر التواصل الاجتماعي
+function toggleSocial() {
+    const box = document.getElementById("social-box");
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+// عرض المحتوى حسب الزر
+function showContent(topic) {
+    const output = document.getElementById('output');
+    if(topic==='grammar'){
+        output.innerHTML = `
+        <div class="grammar-card">
+        <h2>📘 Grammar Topics</h2>
+        <p>اضغط على أي قاعدة لعرض التفاصيل:</p>
+        <button onclick="showGrammar('present_simple')">Present Simple</button>
+        <button onclick="showGrammar('past_simple')">Past Simple</button>
+        <button onclick="showGrammar('present_continuous')">Present Continuous</button>
+        <button onclick="showGrammar('past_continuous')">Past Continuous</button>
+        <button onclick="showGrammar('present_perfect')">Present Perfect</button>
+        <button onclick="showGrammar('past_perfect')">Past Perfect</button>
+        <button onclick="showGrammar('present_perfect_cont')">Present Perfect Continuous</button>
+        <button onclick="showGrammar('future_simple')">Future Simple</button>
+        <button onclick="showGrammar('if_clauses')">IF Clauses</button>
+        <button class="back-btn" onclick="backToMain()">⬅ العودة</button>
+        </div>`;
+    }
+}
+
+// عرض القواعد كاملة مع الأمثلة
+function showGrammar(topic) {
+    const output = document.getElementById('output');
+
+    if(topic==='present_simple'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📘 Present Simple</h2>
+        <p>Used to describe habitual actions or facts.</p>
+        <p><strong>Adverbs:</strong> always, usually, sometimes, often, never, rarely</p>
+        <h3>Positive:</h3>
+        <p>We/You/They + V<br>He/She/It + V+s</p>
+        <div class="example">She usually washes the dishes.</div>
+        <div class="example">The sun rotates around the earth.</div>
+        <h3>Negative:</h3>
+        <p>We/You/They + do not + V<br>He/She/It + does not + V</p>
+        <h3>Question:</h3>
+        <p>Do/Does + subject + V?</p>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='past_simple'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📕 Past Simple</h2>
+        <p>Used for finished actions in the past.</p>
+        <h3>Positive:</h3><p>Subject + V in past</p>
+        <h3>Negative:</h3><p>Subject + did not + V</p>
+        <h3>Question:</h3><p>Did + subject + V?</p>
+        <div class="example">I visited my friend yesterday.</div>
+        <div class="example">They watched TV last night.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='present_continuous'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📗 Present Continuous</h2>
+        <p>Used for actions happening now.</p>
+        <p>I + am + V-ing<br>He/She/It + is + V-ing<br>We/You/They + are + V-ing</p>
+        <p>Negative: I am not + V-ing, He/She/It is not + V-ing, We/You/They are not + V-ing</p>
+        <p>Question: Am/Is/Are + subject + V-ing?</p>
+        <div class="example">She is going to school by bus now.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='past_continuous'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📙 Past Continuous</h2>
+        <p>Two actions in the past: one long, one short.</p>
+        <p>Subject + was/were + V-ing</p>
+        <div class="example">I was reading while he was cooking.</div>
+        <div class="example">They were playing football when it started to rain.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='present_perfect'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📘 Present Perfect</h2>
+        <p>Used for actions completed at some point before now.</p>
+        <p>We/You/They + have + V p.p<br>He/She/It + has + V p.p</p>
+        <div class="example">I have just finished my homework.</div>
+        <div class="example">Ali has never seen an elephant.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='past_perfect'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📕 Past Perfect</h2>
+        <p>Used for an action completed before another past action.</p>
+        <p>Subject + had + V p.p</p>
+        <div class="example">I had finished my work before he arrived.</div>
+        <div class="example">After Fatima had gone to USA, she visited her friend.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='present_perfect_cont'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📗 Present Perfect Continuous</h2>
+        <p>Used for actions continuing up to now.</p>
+        <p>I/We/You/They + have been + V-ing<br>He/She/It + has been + V-ing</p>
+        <div class="example">She has been writing since 8 o'clock.</div>
+        <div class="example">They have been working for ten hours.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='future_simple'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📙 Future Simple</h2>
+        <p>Subject + will + V<br>Negative: will not + V<br>Question: Will + subject + V?</p>
+        <div class="example">I will go to school tomorrow.</div>
+        <div class="example">We will meet them next week.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+
+    if(topic==='if_clauses'){
+        output.innerHTML = `<div class="grammar-card">
+        <h2>📝 IF Clauses</h2>
+        <ul>
+            <li>IF + Present Simple → Main Clause: Future Simple</li>
+            <li>IF + Past Simple → Main Clause: Would + V</li>
+            <li>IF + Past Perfect → Main Clause: Would have + V p.p</li>
+        </ul>
+        <div class="example">If I study hard, I will pass the exam.</div>
+        <div class="example">If he had money, he would buy a car.</div>
+        <div class="example">If she were a doctor, she would help us.</div>
+        <button class="back-btn" onclick="showContent('grammar')">⬅ العودة</button>
+        </div>`;
+    }
+}
+
+// العودة للقائمة الرئيسية
+function backToMain(){
+    document.getElementById('output').innerHTML = "اختر موضوعًا لعرض المحتوى...";
+}
+
+// ----- كود السمك -----
+const canvas = document.getElementById('fishCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const fishCount = 15;
+const fishArray = [];
+
+for(let i=0; i<fishCount; i++){
+    fishArray.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: 20 + Math.random() * 30,
+        speed: 1 + Math.random() * 2,
+        direction: Math.random() < 0.5 ? 1 : -1
+    });
+}
+
+function drawFish(fish){
+    ctx.fillStyle = 'orange';
+    ctx.beginPath();
+    ctx.ellipse(fish.x, fish.y, fish.size, fish.size/2, 0, 0, Math.PI*2);
+    ctx.fill();
+}
+
+function updateFish(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    fishArray.forEach(fish => {
+        fish.x += fish.speed * fish.direction;
+        if(fish.x > canvas.width + fish.size) fish.x = -fish.size;
+        if(fish.x < -fish.size) fish.x = canvas.width + fish.size;
+        drawFish(fish);
+    });
+    requestAnimationFrame(updateFish);
+}
+
+updateFish();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
